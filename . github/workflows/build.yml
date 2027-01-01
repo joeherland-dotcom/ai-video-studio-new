@@ -30,7 +30,7 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;37.0.0"
 
       - name: Extract ZIP
-        run: unzip AI-Video-Studio-Android-Starter.zip -d project
+        run: unzip AI-Video-Studio-Android-Starter-FIXED.zip -d project
 
       - name: Build APK
         run: |
