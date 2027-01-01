@@ -27,10 +27,10 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;37.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract ZIP
-        run: unzip AI-Video-Studio-Android-Starter-FIXED.zip -d project
+        run: unzip AI-Video-Studio-Android-Starter-FIXED-v2.zip -d project
 
       - name: Build APK
         run: |
