@@ -21,7 +21,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.3'
+          gradle-version: '9.6.0'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
@@ -30,7 +30,7 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Extract ZIP
-        run: unzip AI-Video-Studio-Android-Starter-FIXED-v2.zip -d project
+        run: unzip AI-Video-Studio-Android-Starter-COMPATIBLE.zip -d project
 
       - name: Build APK
         run: |
