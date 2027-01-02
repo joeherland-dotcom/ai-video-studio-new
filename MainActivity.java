@@ -1,5 +1,3 @@
-Java
-
 package id.aivideostudio.app;
 
 import android.app.Activity;
