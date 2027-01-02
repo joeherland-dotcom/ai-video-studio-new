@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "859572024699",
+    "project_id": "ai-video-studio-22d25",
+    "storage_bucket": "ai-video-studio-22d25.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:859572024699:android:7128e1757ec7fa52d439de",
+        "android_client_info": {
+          "package_name": "id.aivideostudio.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjwqdqBnSfydMbUyg-3CTCKhB_vSQCcnw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
