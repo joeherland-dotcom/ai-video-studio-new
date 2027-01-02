@@ -97,6 +97,12 @@ jobs:
           print("Firebase configuration berhasil dipasang.")
           PY
 
+      - name: Replace MainActivity
+        run: |
+          TARGET="$PROJECT_DIR/app/src/main/java/id/aivideostudio/app"
+          mkdir -p "$TARGET"
+          cp MainActivity.java "$TARGET/MainActivity.java"
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
