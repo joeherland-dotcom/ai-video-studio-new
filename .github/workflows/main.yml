@@ -32,12 +32,70 @@ jobs:
       - name: Extract Android Project
         run: |
           unzip -q AI-Video-Studio-Android-Starter-COMPATIBLE.zip -d android-project
+
           PROJECT_DIR=$(find android-project -type f -name settings.gradle -printf '%h\n' | head -n 1)
+
           if [ -z "$PROJECT_DIR" ]; then
             echo "Gradle settings file not found"
             exit 1
           fi
+
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+      - name: Configure Firebase
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+
+          project = Path(os.environ["PROJECT_DIR"])
+          source = Path("google-services.json")
+          app = project / "app"
+          root_gradle = project / "build.gradle"
+          app_gradle = app / "build.gradle"
+
+          if not source.exists():
+              raise SystemExit("google-services.json tidak ditemukan")
+
+          if not app_gradle.exists() or not root_gradle.exists():
+              raise SystemExit("File Gradle proyek tidak lengkap")
+
+          config = json.loads(source.read_text())
+          package_names = [
+              c.get("client_info", {}).get("android_client_info", {}).get("package_name")
+              for c in config.get("client", [])
+          ]
+
+          if "id.aivideostudio.app" not in package_names:
+              raise SystemExit("Package name Firebase tidak cocok")
+
+          app.mkdir(exist_ok=True)
+          (app / "google-services.json").write_bytes(source.read_bytes())
+
+          def add_plugin(path, line):
+              content = path.read_text()
+              if line not in content:
+                  if "plugins {" not in content:
+                      raise SystemExit(f"Blok plugins tidak ditemukan: {path}")
+                  content = content.replace(
+                      "plugins {",
+                      "plugins {\n    " + line,
+                      1
+                  )
+                  path.write_text(content)
+
+          add_plugin(
+              root_gradle,
+              "id 'com.google.gms.google-services' version '4.6.0' apply false"
+          )
+
+          add_plugin(
+              app_gradle,
+              "id 'com.google.gms.google-services'"
+          )
+
+          print("Firebase configuration berhasil dipasang.")
+          PY
 
       - name: Build APK
         run: |
